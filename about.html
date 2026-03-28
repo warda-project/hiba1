@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من نحن - Loving Homes</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f7f5f2;color:#333;line-height:1.6;}
+header{background:rgba(44,62,80,0.95);color:white;padding:20px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:100;}
+.logo{font-size:28px;font-weight:bold;margin-bottom:10px;}
+nav{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+nav a{color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-weight:bold;background-color: rgba(44,62,80,0.95);text-align:center;}
+nav a:hover, nav a.active{background-color:#ffd166;color:#2c3e50;}
+.menu-toggle{display:none;font-size:28px;cursor:pointer;}
+@media(max-width:768px){ 
+  nav{display:none;flex-direction:column;align-items:center;background:#34495e;position:absolute;top:70px;right:50%;transform:translateX(50%);width:200px;padding:15px;border-radius:0 0 8px 8px;} 
+  nav.active{display:flex;} 
+  .menu-toggle{display:block;} 
+}
+main{max-width:800px;margin:80px auto;padding:40px;background: rgba(255,255,255,0.95);border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.15);}
+h1,h2{color:#2c3e50;text-align:center;}
+ul{list-style:none;padding:0;}
+ul li{margin:8px 0;font-size:18px;}
+img{width:80%;max-width:500px;margin-top:25px;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,0.2);transition: transform 0.3s; cursor:pointer; display:block; margin-left:auto; margin-right:auto;}
+button{padding:12px 20px;margin:10px 5px;border:none;border-radius:10px;background:#ffd166;font-weight:bold;cursor:pointer;transition:0.3s;}
+button:hover{background:#f4b942;}
+footer{background:rgba(44,62,80,0.95);color:white;text-align:center;padding:25px;margin-top:50px;font-size:16px;}
+
+/* أزرار التكبير والتصغير بجانب الصورة */
+.controls{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:15px;}
+@media(max-width:768px){
+  .controls{flex-direction:column;}
+  .controls button{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Loving Homes</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">الرئيسية</a>
+<a href="about.html" class="active">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="gallery.html">المعرض</a>
+<a href="contact.html">تواصل معنا</a>
+<a href="sustainability.html">التقييمات</a>
+</nav>
+</header>
+
+<main>
+<h1>من نحن</h1>
+<p style="text-align:center;">فريق Loving Homes مكرس لتوفير أفضل رعاية للكلاب. نؤمن أن كل كلب يستحق الاهتمام، الحب، والخدمة عالية الجودة لضمان سعادة حيوانكم الأليف.</p>
+
+<h2>قيمنا</h2>
+<ul>
+<li>❤️ الحب والاهتمام بالحيوانات</li>
+<li>🏆 جودة الخدمات</li>
+<li>🌿 احترام البيئة والاستدامة</li>
+<li>🤝 خدمة عملاء ممتازة ودعم مستمر</li>
+<li>🎯 الابتكار وتقديم أفضل الحلول</li>
+<li>الحزم المقدمة-- المميزة : المشي أربعة مرات - مساحة عشب خاصة - مكافآت</li>
+<li>الكلاسيكية: المشي ثلاثة مرات - حظيرة لعب داخلية - منطقة استرخاء - جلسة حلاقة وتنظيف
+</li>
+<li>اليومي: المشي مرتين يومياً - منطقة لعب خارجية - مسار الرشاقة - حفر حفرة الرمل</li>
+  <p>تتوفر حزم مخصصة للأنشطة الطويلة أو للكلاب ذات المتطلبات الإضافية</p>
+
+</ul>
+
+<!-- صورة الفريق -->
+<img id="teamImage" src="https://i.pinimg.com/736x/f9/37/bf/f937bf6186bce210d8ca274f9ceee72e.jpg" alt="فريق Loving Homes">
+
+<!-- أزرار التكبير والتصغير -->
+<div class="controls">
+  <button onclick="zoomOut('teamImage')">تصغير 🔎</button>
+  <button onclick="zoomIn('teamImage')">تكبير 🔍</button>
+</div>
+</main>
+
+<footer>
+&copy; 2026 Loving Homes
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById("navLinks").classList.toggle("active"); }
+
+// حفظ مستوى التكبير لكل صورة
+let zoomLevels = {};
+function zoomIn(id){
+    zoomLevels[id] = (zoomLevels[id] || 1) + 0.1;
+    document.getElementById(id).style.transform = `scale(${zoomLevels[id]})`;
+}
+function zoomOut(id){
+    zoomLevels[id] = (zoomLevels[id] || 1) - 0.1;
+    if(zoomLevels[id]<0.1) zoomLevels[id]=0.1;
+    document.getElementById(id).style.transform = `scale(${zoomLevels[id]})`;
+}
+</script>
+</body>
+</html>

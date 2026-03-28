@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخدمات - Loving Homes</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("https://images.unsplash.com/photo-1560807707-8cc77767d783");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+    background: rgba(44,62,80,0.95);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    background-color: rgba(44,62,80,0.95);
+    text-align: center;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #ffd166;
+    color: #2c3e50;
+}
+
+/* MOBILE MENU */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+@media(max-width:768px){
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        background: #34495e;
+        position: absolute;
+        top: 70px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 200px;
+        padding: 15px;
+        border-radius: 0 0 8px 8px;
+    }
+    nav.active {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* MAIN SECTION */
+.section {
+    max-width: 900px;
+    margin: 100px auto;
+    padding: 40px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.section h1 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.services-list {
+    text-align: right;
+    padding-right: 20px;
+    margin-top: 20px;
+}
+
+.services-list button {
+    display: block;
+    width: 100%;
+    text-align: right;
+    font-size: 20px;
+    margin: 10px 0;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2a9d8f;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.services-list button:hover {
+    background: #21867a;
+}
+
+.service-desc {
+    margin-top: 10px;
+    font-size: 18px;
+    display: none;
+    text-align: justify;
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 8px;
+}
+
+/* IMAGE AND ZOOM */
+#serviceImage {
+    width: 80%;
+    max-width: 500px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.zoom-buttons {
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(44,62,80,0.95);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 16px;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Loving Homes</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="navLinks">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">من نحن</a>
+    <a href="gallery.html">الصور</a>
+    <a href="v.html">الخدمات</a>
+    <a href="reviews.html">التقييمات</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+</header>
+
+<div class="section">
+<h1>خدمات Loving Homes</h1>
+<p>نقدم مجموعة متكاملة من الخدمات لكلابكم لضمان صحتهم وسعادتهم:</p>
+
+<div class="services-list">
+<button onclick="toggleDesc('bath')">صالة لحلاقة ومنتجع ✂️</button>
+<div class="service-desc" id="bath">مراعي خارجية امنة</div>
+
+<button onclick="toggleDesc('food')"🏥>خدمات بيطرية متاحة على مدار 24 ساعة 🩺🐾</button>
+<div class="service-desc" id="food">خدمة توصيل من وإلى مكان</div>
+
+<button onclick="toggleDesc('play')">حظيرة لعب داخلية 🎾🐶</button>
+<div class="service-desc" id="play">مساحة عشب خاصة</div>
+
+<button onclick="toggleDesc('health')">مراقبة الحيوانات الأليفة  📹</button>
+<div class="service-desc" id="health">غرف مزودة بتدفئة </div>
+
+<button onclick="toggleDesc('walk')">🚶‍♂️ تمشية ونزهات</button>
+<div class="service-desc" id="walk">جولات يومية في الهواء الطلق لتحفيز النشاط البدني والرفاهية.</div>
+
+<button onclick="toggleDesc('grooming')">✂️ تصفيف الشعر والعناية بالفرو</button>
+<div class="service-desc" id="grooming">قص الشعر، تمشيط الفرو وإزالة العقد للحفاظ على مظهر جميل وصحي.</div>
+
+</div>
+
+<img id="serviceImage" src="https://images.unsplash.com/photo-1560807707-8cc77767d783" alt="خدمات الكلاب">
+<div class="zoom-buttons">
+<button onclick="zoomIn()">🔍 تكبير</button>
+<button onclick="zoomOut()">🔎 تصغير</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 Loving Homes
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* IMAGE ZOOM */
+let zoomLevel = 1;
+const img = document.getElementById('serviceImage');
+
+function zoomIn() {
+    zoomLevel += 0.1;
+    img.style.transform = `scale(${zoomLevel})`;
+}
+
+function zoomOut() {
+    zoomLevel -= 0.1;
+    if (zoomLevel < 0.1) zoomLevel = 0.1;
+    img.style.transform = `scale(${zoomLevel})`;
+}
+
+/* SERVICE DESCRIPTION TOGGLE */
+function toggleDesc(id) {
+    const desc = document.getElementById(id);
+    if(desc.style.display === 'block') {
+        desc.style.display = 'none';
+    } else {
+        desc.style.display = 'block';
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا - Loving Homes</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f7f5f2;color:#333;}
+header{background:rgba(44,62,80,0.95);color:white;padding:20px;display:flex;flex-direction:column;align-items:center;position:sticky;top:0;z-index:100;}
+.logo{font-size:28px;font-weight:bold;margin-bottom:10px;}
+nav{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+nav a{color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-weight:bold;background-color: rgba(44,62,80,0.95);text-align:center;}
+nav a:hover, nav a.active{background-color:#ffd166;color:#2c3e50;}
+.menu-toggle{display:none;font-size:28px;cursor:pointer;}
+@media(max-width:768px){ nav{display:none;flex-direction:column;align-items:center;background:#34495e;position:absolute;top:70px;right:50%;transform:translateX(50%);width:200px;padding:15px;border-radius:0 0 8px 8px;} nav.active{display:flex;} .menu-toggle{display:block;} }
+main{max-width:800px;margin:80px auto;padding:40px;background: rgba(255,255,255,0.95);border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.15);text-align:center;}
+h1{color:#2c3e50;margin-bottom:20px;}
+input,textarea{width:80%;max-width:500px;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;}
+button{padding:12px 25px;border:none;border-radius:10px;background:#ffd166;font-weight:bold;cursor:pointer;transition:0.3s;margin:10px;}
+button:hover{background:#f4b942;}
+footer{background:rgba(44,62,80,0.95);color:white;text-align:center;padding:25px;margin-top:50px;font-size:16px;}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Loving Homes</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="gallery.html">المعرض</a>
+<a href="contact.html" class="active">تواصل معنا</a>
+<a href="sustainability.html">التقييمات</a>
+<a href="v.html">الخدمات</a>
+</nav>
+</header>
+
+<main>
+<h1>تواصل معنا</h1>
+<p>📱 واتساب: <a href="https://wa.me/962000000000">اضغط هنا</a></p>
+<p>📧 البريد الإلكتروني: <a href="mailto:info@lovinghomes.com">info@lovinghomes.com</a></p>
+<p>☎️ رقم الهاتف: +962 7XXXXXXXX</p>
+
+<form onsubmit="alert('تم إرسال الرسالة!'); return false;">
+<input type="text" placeholder="الاسم الكامل" required>
+<input type="email" placeholder="البريد الإلكتروني" required>
+<textarea placeholder="اكتب رسالتك هنا..." required></textarea>
+<button type="submit">إرسال الرسالة</button>
+</form>
+</main>
+
+<footer>
+&copy; 2026 Loving Homes
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById("navLinks").classList.toggle("active"); }
+</script>
+</body>
+</html>

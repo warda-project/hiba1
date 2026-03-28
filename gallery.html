@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعرض - Loving Homes</title>
+<style>
+body { font-family: Arial,sans-serif; margin:0; background:#f7f5f2; color:#333; line-height:1.6; }
+header { background:rgba(44,62,80,0.95); color:white; padding:20px; display:flex; flex-direction:column; align-items:center; position:sticky; top:0; z-index:100; }
+.logo { font-size:28px; font-weight:bold; margin-bottom:10px; }
+nav { display:flex; gap:15px; justify-content:center; flex-wrap:wrap; }
+nav a { color:white; text-decoration:none; padding:8px 16px; border-radius:6px; font-weight:bold; background-color: rgba(44,62,80,0.95); text-align:center; }
+nav a:hover, nav a.active { background-color:#ffd166; color:#2c3e50; }
+.menu-toggle { display:none; font-size:28px; cursor:pointer; }
+@media(max-width:768px){ 
+  nav{display:none; flex-direction:column; align-items:center; background:#34495e; position:absolute; top:70px; right:50%; transform:translateX(50%); width:200px; padding:15px; border-radius:0 0 8px 8px;} 
+  nav.active{display:flex;} 
+  .menu-toggle{display:block;} 
+}
+main { max-width:900px; margin:80px auto; padding:40px; background: rgba(255,255,255,0.95); border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,0.15); text-align:center; }
+h1 { color:#2c3e50; margin-bottom:20px; }
+.gallery img { width:80%; max-width:500px; margin:25px 0; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.2); transition: transform 0.3s; cursor:pointer; }
+button { padding:12px 20px; border:none; border-radius:10px; background:#ffd166; font-weight:bold; cursor:pointer; transition:0.3s; }
+button:hover { background:#f4b942; }
+footer { background:rgba(44,62,80,0.95); color:white; text-align:center; padding:25px; margin-top:50px; font-size:16px; }
+
+.controls { display:flex; align-items:center; justify-content:center; gap:15px; margin-top:20px; }
+.controls button { font-size:16px; height:40px; }
+@media(max-width:768px){
+  .controls { flex-direction:column; }
+  .controls button { width:100%; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Loving Homes</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="gallery.html" class="active">المعرض</a>
+<a href="contact.html">تواصل معنا</a>
+<a href="sustainability.html">التقييمات</a>
+</nav>
+</header>
+
+<main>
+<h1>معرض الصور</h1>
+
+<div class="controls">
+  <!-- زر تصغير -->
+  <button onclick="zoomOutGallery()">تصغير</button>
+
+  <!-- المعرض -->
+  <div class="gallery" id="gallery">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.GdTMSzzlLSegAjA8wS68pwHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 1">
+    <img src="https://i.redd.it/3k72dsa7znz01.jpg" alt="صورة 2">
+    <img src="https://i.pinimg.com/736x/f9/37/bf/f937bf6186bce210d8ca274f9ceee72e.jpg" alt="صورة 3">
+  </div>
+
+  <!-- زر تكبير -->
+  <button onclick="zoomInGallery()">تكبير</button>
+</div>
+
+</main>
+
+<footer>
+&copy; 2026 Loving Homes
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById("navLinks").classList.toggle("active"); }
+
+// Zoom للمعرض
+let zoomLevel = 1;
+const gallery = document.getElementById('gallery');
+function zoomInGallery() {
+    zoomLevel += 0.1;
+    gallery.style.transform = `scale(${zoomLevel})`;
+}
+function zoomOutGallery() {
+    zoomLevel -= 0.1;
+    if(zoomLevel < 0.1) zoomLevel = 0.1;
+    gallery.style.transform = `scale(${zoomLevel})`;
+}
+</script>
+</body>
+</html>

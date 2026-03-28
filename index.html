@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - الرئيسية</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background: linear-gradient(135deg,#fceabb,#f8b500); color:#333; scroll-behavior:smooth;}
+header { background: rgba(44,62,80,0.95); color:white; padding:20px; display:flex; flex-direction:column; align-items:center; position:sticky; top:0; z-index:100; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.logo { font-size:28px; font-weight:bold; margin-bottom:10px;}
+nav { display:flex; gap:15px; justify-content:center; flex-wrap:wrap;}
+nav a { color:white; text-decoration:none; padding:8px 16px; border-radius:6px; font-weight:bold; background-color: rgba(44,62,80,0.95); transition:0.3s; text-align:center;}
+nav a:hover, nav a.active { background-color:#ffd166; color:#2c3e50;}
+.menu-toggle { display:none; font-size:28px; cursor:pointer;}
+@media(max-width:768px){ nav{display:none; flex-direction:column; align-items:center; background:#34495e; position:absolute; top:70px; right:50%; transform:translateX(50%); width:200px; padding:15px; border-radius:0 0 8px 8px;} nav.active{display:flex;} .menu-toggle{display:block;} }
+main { max-width:800px; margin:80px auto; padding:40px; background: rgba(255,255,255,0.9); border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,0.15); text-align:center;}
+h1 { font-size:36px; margin-bottom:20px;}
+p { font-size:18px; margin-bottom:15px;}
+button { padding:12px 25px; margin-top:20px; border:none; border-radius:10px; background:#ffd166; font-weight:bold; cursor:pointer; transition:0.3s;}
+button:hover{ background:#f4b942;}
+img { width:80%; max-width:500px; margin-top:25px; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.2); transition: transform 0.3s; cursor:pointer; }
+footer { background: rgba(44,62,80,0.95); color:white; text-align:center; padding:25px; margin-top:50px; font-size:16px; box-shadow:0 -4px 10px rgba(0,0,0,0.1);}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Loving Homes</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html" class="active">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="gallery.html">المعرض</a>
+<a href="contact.html">تواصل معنا</a>
+<a href="sustainability.html">التقييمات</a>
+<a href="v.html">الخدمات</a>
+</nav>
+</header>
+
+<main>
+<h1>مرحباً بكم في Loving Homes</h1>
+<p id="introText">موقع Loving Homes هو المكان المثالي لكل عشاق الكلاب، نوفر لكم معلومات ونصائح ومستلزمات صديقة لكلبكم.</p>
+
+<!-- أزرار الصوت -->
+<button id="playBtn" onclick="toggleSpeech()">🔊 تشغيل الصوت</button>
+<button id="stopBtn" onclick="stopSpeech()" style="display:none;">⏹️ إيقاف الصوت</button>
+
+<br>
+<img id="mainImage" src="https://i.pinimg.com/736x/97/13/6e/97136e52305a0f5f9d4d0f0650c18691.jpg" alt="كلب سعيد">
+<div style="margin-top:10px;">
+<button onclick="zoomIn('mainImage')">🔍 تكبير</button>
+<button onclick="zoomOut('mainImage')">🔎 تصغير</button>
+</div>
+
+</main>
+
+<footer>
+&copy; 2026 Loving Homes - جميع الحقوق محفوظة
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById("navLinks").classList.toggle("active"); }
+
+/* Arabic Speech */
+let msg = new SpeechSynthesisUtterance();
+msg.lang='ar-SA';
+msg.text=document.getElementById('introText').innerText;
+function toggleSpeech(){ window.speechSynthesis.speak(msg); document.getElementById('playBtn').style.display='none'; document.getElementById('stopBtn').style.display='inline-block';}
+function stopSpeech(){ window.speechSynthesis.cancel(); document.getElementById('playBtn').style.display='inline-block'; document.getElementById('stopBtn').style.display='none';}
+
+/* Zoom Image */
+let zoomLevels = {};
+function zoomIn(id){ zoomLevels[id]=(zoomLevels[id]||1)+0.1; document.getElementById(id).style.transform=`scale(${zoomLevels[id]})`; }
+function zoomOut(id){ zoomLevels[id]=(zoomLevels[id]||1)-0.1; if(zoomLevels[id]<0.1) zoomLevels[id]=0.1; document.getElementById(id).style.transform=`scale(${zoomLevels[id]})`; }
+</script>
+
+</body>
+</html>
